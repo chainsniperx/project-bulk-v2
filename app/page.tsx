@@ -12,6 +12,7 @@ import {
 import Ring, { ringColorForProgress } from "@/components/Ring";
 import StatCard from "@/components/StatCard";
 import WeightModal from "@/components/WeightModal";
+import StreakCelebration from "@/components/StreakCelebration";
 
 const DAY_ORDER = [
   "Sunday",
@@ -136,6 +137,8 @@ export default function DashboardPage() {
           Weight trending down during a gain phase — consider adding 200-300 kcal/day.
         </p>
       )}
+
+      <StreakCelebration streak={streak} />
 
       {/* Next workout */}
       <div className="card-hover rounded-2xl border border-border bg-surface p-5 mb-4 animate-rise-in">

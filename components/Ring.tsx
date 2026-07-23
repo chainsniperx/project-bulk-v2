@@ -1,3 +1,8 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { motion, useAnimation } from "framer-motion";
+
 type RingColor = "indigo" | "emerald" | "amber" | "crimson";
 
 interface RingProps {
@@ -5,6 +10,7 @@ interface RingProps {
   size?: number;
   strokeWidth?: number;
   color?: RingColor;
+  pulseOnComplete?: boolean;
   children?: React.ReactNode;
 }
 
@@ -20,6 +26,7 @@ export default function Ring({
   size = 88,
   strokeWidth = 7,
   color = "indigo",
+  pulseOnComplete = true,
   children,
 }: RingProps) {
   const clamped = Math.min(1, Math.max(0, progress));
@@ -27,8 +34,19 @@ export default function Ring({
   const circumference = 2 * Math.PI * radius;
   const offset = circumference * (1 - clamped);
 
+  const controls = useAnimation();
+  const prevProgress = useRef(progress);
+
+  useEffect(() => {
+    if (pulseOnComplete && prevProgress.current < 1 && progress >= 1) {
+      controls.start({ scale: [1, 1.1, 1], transition: { duration: 0.45, ease: "easeOut" } });
+    }
+    prevProgress.current = progress;
+  }, [progress, pulseOnComplete, controls]);
+
   return (
-    <div
+    <motion.div
+      animate={controls}
       className="relative flex items-center justify-center shrink-0"
       style={{ width: size, height: size }}
     >
@@ -59,7 +77,7 @@ export default function Ring({
           {children}
         </div>
       )}
-    </div>
+    </motion.div>
   );
 }
 

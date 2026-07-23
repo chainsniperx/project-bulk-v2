@@ -18,6 +18,7 @@ tracker.
 - Zustand (with `persist` middleware) for state — everything is saved to
   `localStorage`, no backend or account required
 - Recharts for progress charts
+- Framer Motion for completion animations, ring pulses, and micro-interactions
 - No authentication, no server, no external API calls — works fully offline once loaded
 
 ## Getting started
@@ -56,8 +57,10 @@ manifest.json and icon already included in public/.
 - Nutrition — a searchable food database (24 staple foods incl. Indian staples
   like roti, dal, rajma, paneer), quantity picker with live macro preview, and a
   running daily log against calculated calorie/protein/carb/fat targets
-- Progress — weight, chest, arm, and thigh trend charts plus a training
-  consistency grid, with weekly/monthly views
+- Progress — a body composition summary (start/current/target weight, change
+  since day 1), a single consistency badge (rules-based, not a day grid), a
+  milestone badge row, and weight/chest/arm/thigh trend charts with actionable
+  empty states ("Log now" instead of a dead end) over a 7/30-day range
 - Mission Control — replaces the old AI Coach. A rules-based (no external AI
   calls) daily command center: Today's Mission checklist, a Focus Area with
   personalized food recommendations, Weekly Objectives with progress bars, and a

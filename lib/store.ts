@@ -44,6 +44,7 @@ interface AppState {
   weightEntries: WeightEntry[];
   measurementEntries: MeasurementEntry[];
   workoutSessions: WorkoutSession[];
+  celebratedStreakMilestones: number[];
 
   setProfile: (p: Partial<Profile>) => void;
   completeOnboarding: (p: Omit<Profile, "onboarded" | "startDate">) => void;
@@ -59,6 +60,7 @@ interface AppState {
   toggleExerciseComplete: (sessionId: string, exerciseId: string) => void;
   finishWorkoutSession: (sessionId: string) => void;
   getTodaySession: () => WorkoutSession | undefined;
+  markStreakMilestoneCelebrated: (n: number) => void;
 
   resetAllData: () => void;
 }
@@ -72,6 +74,7 @@ export const useStore = create<AppState>()(
       weightEntries: [],
       measurementEntries: [],
       workoutSessions: [],
+      celebratedStreakMilestones: [],
 
       setProfile: (p) => set((state) => ({ profile: { ...state.profile, ...p } })),
 
@@ -178,6 +181,13 @@ export const useStore = create<AppState>()(
       getTodaySession: () =>
         get().workoutSessions.find((s) => s.date === todayISO()),
 
+      markStreakMilestoneCelebrated: (n) =>
+        set((state) => ({
+          celebratedStreakMilestones: state.celebratedStreakMilestones.includes(n)
+            ? state.celebratedStreakMilestones
+            : [...state.celebratedStreakMilestones, n],
+        })),
+
       resetAllData: () =>
         set(() => ({
           profile: defaultProfile,
@@ -186,6 +196,7 @@ export const useStore = create<AppState>()(
           weightEntries: [],
           measurementEntries: [],
           workoutSessions: [],
+          celebratedStreakMilestones: [],
         })),
     }),
     {

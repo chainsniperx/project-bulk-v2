@@ -1,12 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import { exercises } from "@/lib/data/exercises";
 import { WorkoutCategory } from "@/lib/types";
 import { useStore } from "@/lib/store";
 import { todayISO } from "@/lib/calculations";
 import ExerciseAccordion from "@/components/ExerciseAccordion";
 import ScheduleModal from "@/components/ScheduleModal";
+import ConfettiBurst from "@/components/ConfettiBurst";
 
 const categories: WorkoutCategory[] = ["Lower Body", "Upper Body"];
 
@@ -24,6 +26,7 @@ export default function WorkoutsPage() {
     scheduledToday && scheduledToday !== "Rest" ? scheduledToday : "Lower Body"
   );
   const [showSchedule, setShowSchedule] = useState(false);
+  const [justFinished, setJustFinished] = useState(false);
 
   const categoryExercises = useMemo(
     () => exercises.filter((e) => e.category === category),
@@ -51,7 +54,11 @@ export default function WorkoutsPage() {
   };
 
   const handleFinish = () => {
-    if (activeSession) finishWorkoutSession(activeSession.id);
+    if (activeSession) {
+      finishWorkoutSession(activeSession.id);
+      setJustFinished(true);
+      window.setTimeout(() => setJustFinished(false), 900);
+    }
   };
 
   return (
@@ -88,11 +95,15 @@ export default function WorkoutsPage() {
       </div>
 
       {totalCount > 0 && (
-        <div
-          className={`animate-rise-in flex items-center justify-between rounded-2xl border px-4 py-3.5 mb-5 transition-colors ${
+        <motion.div
+          layout
+          animate={finished ? { scale: [1, 1.03, 1] } : { scale: 1 }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          className={`relative flex items-center justify-between rounded-2xl border px-4 py-3.5 mb-5 transition-colors ${
             finished ? "border-emerald/40 bg-emerald-soft" : "border-border bg-surface"
           }`}
         >
+          <ConfettiBurst active={justFinished} />
           <div>
             <div className={`text-sm font-medium ${finished ? "text-emerald" : "text-fg"}`}>
               {finished ? "Workout complete" : `${completedCount} of ${totalCount} exercises`}
@@ -111,13 +122,18 @@ export default function WorkoutsPage() {
             </button>
           )}
           {finished && (
-            <div className="w-8 h-8 rounded-full bg-emerald flex items-center justify-center shrink-0 animate-success-pop">
+            <motion.div
+              initial={{ scale: 0.5, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: "spring", stiffness: 400, damping: 15 }}
+              className="w-8 h-8 rounded-full bg-emerald flex items-center justify-center shrink-0"
+            >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                 <path d="M5 13l4 4L19 7" stroke="#0a0a0d" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-            </div>
+            </motion.div>
           )}
-        </div>
+        </motion.div>
       )}
 
       <div className="flex flex-col gap-3">
